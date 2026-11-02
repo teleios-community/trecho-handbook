@@ -1,0 +1,43 @@
+# Gets a new fork of this repository ready for PLAT-131: it opens the
+# PLAT-131 issue, makes sure the rota-2027 branch can be merged into main,
+# and then switches itself off. The work is done by .github/plat-131/setup.sh.
+#
+# In a fork it is started by hand: Actions, "Set up PLAT-131", Run workflow
+# (the README says when). It also runs on the first push to a copy, and is
+# safe to run more than once.
+name: Set up PLAT-131
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write # to put the rota-2027 branch on top of main
+  issues: write # to open the PLAT-131 issue
+  actions: write # to switch this workflow off afterwards
+  pull-requests: read # to tell a merged rota-2027 from a missing one
+
+concurrency:
+  group: plat-131-setup
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    # Only in copies: never in the original repository, nor in any repository marked as a
+    # template. A fork of a template is marked as a template too, so a fork always counts as a copy.
+    if: github.repository != 'teleios-community/trecho-handbook' && (github.event.repository.fork || !github.event.repository.is_template)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out main with its full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Open the issue and prepare the branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAT131_WORKFLOW: plat-131-setup.yml
+        run: bash .github/plat-131/setup.sh

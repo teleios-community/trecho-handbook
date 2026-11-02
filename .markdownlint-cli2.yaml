@@ -1,0 +1,7 @@
+# Rules for the docs-check workflow. The defaults, with two switched off:
+# MD013 (line length), because tables and paragraphs here are written on one line;
+# MD041 (first line is a top-level heading), because the pull request template starts at "##".
+config:
+  default: true
+  MD013: false
+  MD041: false
