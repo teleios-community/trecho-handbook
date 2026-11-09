@@ -14,15 +14,16 @@ If this page is wrong, somebody gets paged who can't help. Fix it through a pull
 
 ## Rota
 
-The rota for 2026. Engineers take the primary shift in the order of this table, one week each, and then the table starts again.
+The rota for 2027. It starts on Monday 4 January 2027. Engineers take the primary shift in the order of this table, one week each, and then the table starts again. The last column gives each engineer's first primary week of the year.
 
-| Engineer | Role | Phone |
-| --- | --- | --- |
-| Tunde Bakare | Senior Platform Engineer | +234 000 555 0111 |
-| Segun Ajayi | Platform Engineer | +234 000 555 0112 |
-| Kemi Alabi | Platform Engineer | +234 000 555 0113 |
-| Halima Sani | Site Reliability Engineer | +234 000 555 0114 |
-| Chidi Okafor | Platform Engineer | +234 000 555 0115 |
+| Engineer | Role | Phone | First primary week in 2027 |
+| --- | --- | --- | --- |
+| Kemi Alabi | Platform Engineer | +234 000 555 0113 | 4 January |
+| Tunde Bakare | Senior Platform Engineer | +234 000 555 0111 | 11 January |
+| Segun Ajayi | Platform Engineer | +234 000 555 0112 | None |
+| Chidi Okafor | Platform Engineer | +234 000 555 0115 | 18 January |
+| Halima Sani | Site Reliability Engineer | +234 000 555 0114 | None |
+| Yusuf Danjuma | Platform Engineer | +234 000 555 0116 | 25 January |
 
 ## What the on-call engineer does
 
